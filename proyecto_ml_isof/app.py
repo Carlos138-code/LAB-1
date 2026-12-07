@@ -6,6 +6,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 from groq import Groq
 
 # --- 1. Configuración Inicial de la Página ---
@@ -22,7 +23,8 @@ client = Groq(api_key=api_key)
 # --- 3. Cargar el Modelo de Machine Learning Entrenado ---
 @st.cache_resource
 def cargar_modelo_ml():
-    return joblib.load('modelo_riesgo.pkl')
+    ruta_modelo = Path(__file__).resolve().parent / 'modelo_riesgo.pkl'
+    return joblib.load(ruta_modelo)
 
 modelo = cargar_modelo_ml()
 
